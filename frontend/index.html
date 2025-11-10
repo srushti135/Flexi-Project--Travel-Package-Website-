@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travel Packages</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card {
+      position: relative; overflow: hidden; border-radius: 16px;
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .card .shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.05) 60%);
+    }
+    .card .label {
+      position: absolute; left: 16px; bottom: 14px; color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,.5)
+    }
+    .card .title { font-weight: 800; letter-spacing: .02em; font-size: 22px }
+    .card .sub { font-size: 12px; opacity: .95 }
+    dialog::backdrop { background: rgba(0,0,0,.45) }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header -->
+  <header class="bg-white border-b">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex items-center justify-between">
+      <h1 class="text-2xl font-extrabold">TripBuddy</h1>
+      <nav class="hidden md:flex gap-6 text-sm text-gray-600">
+        <span>Holidays</span><span>Flights</span><span>Hotels</span>
+      </nav>
+      <div class="text-sm text-gray-500">Deals You Can't Miss</div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 py-8">
+    <h2 class="text-3xl md:text-4xl font-extrabold">Deals You Can't Miss</h2>
+    <p class="text-gray-600 mt-2">Travel beyond boundaries with incredible savings</p>
+  </section>
+
+  <!-- Grid -->
+  <main class="max-w-6xl mx-auto px-4 pb-12">
+    <div id="grid" class="grid gap-5 md:grid-cols-3 auto-rows-fr"></div>
+    <p id="empty" class="text-center text-gray-500 hidden mt-8">No packages available right now.</p>
+  </main>
+
+  <!-- Details + Booking Modal -->
+  <dialog id="detailsModal" class="w-full max-w-2xl rounded-2xl p-0">
+    <div class="p-6">
+      <div class="flex items-start justify-between">
+        <h3 id="d-title" class="text-2xl font-bold"></h3>
+        <button id="d-close" class="rounded-lg border px-3 py-1.5 text-sm">Close</button>
+      </div>
+      <p id="d-sub" class="text-gray-600 mt-1"></p>
+      <ul id="d-highlights" class="list-disc pl-5 text-sm mt-3 space-y-1"></ul>
+      <div class="mt-4 font-semibold text-lg">From ₹<span id="d-price"></span></div>
+
+      <hr class="my-5">
+
+      <form id="bookingForm" class="grid gap-3">
+        <div class="grid md:grid-cols-2 gap-3">
+          <input id="b-fullName" required placeholder="Full name" class="border rounded-lg px-3 py-2">
+          <input id="b-email" required type="email" placeholder="Email" class="border rounded-lg px-3 py-2">
+        </div>
+        <div class="grid md:grid-cols-3 gap-3">
+          <input id="b-phone" placeholder="Phone" class="border rounded-lg px-3 py-2">
+          <input id="b-travelers" type="number" min="1" value="1" class="border rounded-lg px-3 py-2" placeholder="Travelers">
+          <input id="b-startDate" type="date" required class="border rounded-lg px-3 py-2">
+        </div>
+        <textarea id="b-notes" placeholder="Notes (optional)" class="border rounded-lg px-3 py-2"></textarea>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" id="b-cancel" class="rounded-lg border px-4 py-2">Cancel</button>
+          <button type="submit" class="rounded-lg bg-black text-white px-5 py-2">Book Now</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>
